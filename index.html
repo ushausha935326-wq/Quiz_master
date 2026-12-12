@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizMaster — Interactive Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="brand"><span class="logo">Q</span><span>QuizMaster</span></div>
+    <span class="header-note">Interactive Quiz</span>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="view">
+      <div class="intro">
+        <h1>Pick a topic and put your knowledge to the test.</h1>
+        <p>Ten questions, five minutes, one chance to score your best.</p>
+      </div>
+
+      <div class="section-label">Choose a category</div>
+      <div class="categories" id="categories">
+        <button class="category selected" type="button" data-category="java" data-name="Java Programming" aria-pressed="true">
+          <span class="cat-index">01</span>
+          <span class="cat-title">Java Programming</span>
+          <span class="cat-desc">Syntax, OOP and core concepts</span>
+          <span class="cat-meta">10 questions &middot; 5 minutes</span>
+        </button>
+        <button class="category" type="button" data-category="gk" data-name="General Knowledge" aria-pressed="false">
+          <span class="cat-index">02</span>
+          <span class="cat-title">General Knowledge</span>
+          <span class="cat-desc">The world, history and science</span>
+          <span class="cat-meta">10 questions &middot; 5 minutes</span>
+        </button>
+        <button class="category" type="button" data-category="cs" data-name="Computer Science" aria-pressed="false">
+          <span class="cat-index">03</span>
+          <span class="cat-title">Computer Science</span>
+          <span class="cat-desc">Fundamentals of computing</span>
+          <span class="cat-meta">10 questions &middot; 5 minutes</span>
+        </button>
+      </div>
+
+      <div class="home-actions">
+        <span class="hint">Category is ready when you are.</span>
+        <button id="startBtn" class="btn primary" type="button">Start Quiz <span class="arrow">&rarr;</span></button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="view" hidden>
+      <div class="quiz-top">
+        <div>
+          <div class="section-label" id="qCategory">Java Programming</div>
+          <div class="q-label" id="qLabel">Question 01 / 10</div>
+        </div>
+        <div class="timer" id="timer">05:00</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta"><span>Progress</span><span id="progressLabel">1 / 10</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="question-card">
+        <h2 id="qText" class="q-text"></h2>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="prevBtn" class="btn ghost" type="button">&larr; Previous</button>
+        <div class="quiz-actions-right">
+          <button id="nextBtn" class="btn secondary" type="button">Next &rarr;</button>
+          <button id="submitBtn" class="btn primary" type="button">Submit Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="view" hidden>
+      <div class="result-card">
+        <div class="section-label">Quiz complete</div>
+        <div class="score-big"><span id="scorePct">0%</span><small id="scorePoints">0 points</small></div>
+        <div class="stats">
+          <div class="stat"><strong id="statTotal">10</strong><span>Total</span></div>
+          <div class="stat"><strong id="statCorrect">0</strong><span>Correct</span></div>
+          <div class="stat"><strong id="statIncorrect">0</strong><span>Incorrect</span></div>
+          <div class="stat"><strong id="statUnanswered">0</strong><span>Unanswered</span></div>
+        </div>
+        <p class="performance" id="performance"></p>
+        <div class="result-actions">
+          <button id="restartBtn" class="btn primary" type="button">Restart Quiz</button>
+          <button id="homeBtn" class="btn ghost" type="button">Return Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">QuizMaster &middot; Java HttpServer project</footer>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>

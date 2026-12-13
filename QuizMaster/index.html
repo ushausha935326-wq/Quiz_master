@@ -3,48 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuizMaster — Interactive Quiz</title>
+<title>Quiz_master</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app">
   <header class="site-header">
-    <div class="brand"><span class="logo">Q</span><span>QuizMaster</span></div>
-    <span class="header-note">Interactive Quiz</span>
+    <div class="brand"><img class="logo" src="images/quizmaster-logo.png" alt="QuizMaster logo"><span>QuizMaster</span></div>
+    <div class="header-right">
+      <span class="header-note">Interactive Quiz</span>
+      <span class="header-badge" id="headerLevel">Easy</span>
+    </div>
   </header>
 
   <main>
     <!-- Home -->
     <section id="home" class="view">
-      <div class="intro">
-        <h1>Pick a topic and put your knowledge to the test.</h1>
-        <p>Ten questions, five minutes, one chance to score your best.</p>
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> QuizMaster / Practice Suite</div>
+        <h1>Test what you know.<br><span class="calm">Learn what you don't.</span></h1>
+        <p>Pick a topic, choose a level and work through a focused ten-question quiz. The review at the end shows exactly where you gained or lost marks.</p>
+        <div class="hero-facts">
+          <div class="fact"><strong>14</strong><span>Topics</span></div>
+          <div class="fact"><strong>3</strong><span>Difficulty levels</span></div>
+          <div class="fact"><strong>10</strong><span>Questions per quiz</span></div>
+        </div>
       </div>
 
-      <div class="section-label">Choose a category</div>
-      <div class="categories" id="categories">
-        <button class="category selected" type="button" data-category="java" data-name="Java Programming" aria-pressed="true">
-          <span class="cat-index">01</span>
-          <span class="cat-title">Java Programming</span>
-          <span class="cat-desc">Syntax, OOP and core concepts</span>
-          <span class="cat-meta">10 questions &middot; 5 minutes</span>
-        </button>
-        <button class="category" type="button" data-category="gk" data-name="General Knowledge" aria-pressed="false">
-          <span class="cat-index">02</span>
-          <span class="cat-title">General Knowledge</span>
-          <span class="cat-desc">The world, history and science</span>
-          <span class="cat-meta">10 questions &middot; 5 minutes</span>
-        </button>
-        <button class="category" type="button" data-category="cs" data-name="Computer Science" aria-pressed="false">
-          <span class="cat-index">03</span>
-          <span class="cat-title">Computer Science</span>
-          <span class="cat-desc">Fundamentals of computing</span>
-          <span class="cat-meta">10 questions &middot; 5 minutes</span>
-        </button>
+      <div class="block">
+        <div class="block-head">
+          <div><div class="section-label">Step 01</div><h2>Choose a topic</h2></div>
+          <span class="block-note">14 categories</span>
+        </div>
+        <div class="categories" id="categories">
+          <button class="category selected" type="button" data-category="java" data-name="Java Programming" aria-pressed="true"><span class="cat-index">01</span><span class="cat-mark">{ }</span><span class="cat-title">Java Programming</span><span class="cat-desc">Core syntax, OOP and collections</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="gk" data-name="General Knowledge" aria-pressed="false"><span class="cat-index">02</span><span class="cat-mark">?</span><span class="cat-title">General Knowledge</span><span class="cat-desc">World, history and everyday facts</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="cs" data-name="Computer Science" aria-pressed="false"><span class="cat-index">03</span><span class="cat-mark">CPU</span><span class="cat-title">Computer Science</span><span class="cat-desc">Computing fundamentals and networks</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="python" data-name="Python Programming" aria-pressed="false"><span class="cat-index">04</span><span class="cat-mark">&gt;&gt;</span><span class="cat-title">Python Programming</span><span class="cat-desc">Syntax, data structures and idioms</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="web" data-name="Web Development" aria-pressed="false"><span class="cat-index">05</span><span class="cat-mark">://</span><span class="cat-title">Web Development</span><span class="cat-desc">HTTP, APIs and modern web practice</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="htmlcss" data-name="HTML &amp; CSS" aria-pressed="false"><span class="cat-index">06</span><span class="cat-mark">&lt;/&gt;</span><span class="cat-title">HTML &amp; CSS</span><span class="cat-desc">Markup, layout and responsive design</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="javascript" data-name="JavaScript" aria-pressed="false"><span class="cat-index">07</span><span class="cat-mark">JS</span><span class="cat-title">JavaScript</span><span class="cat-desc">Language basics, DOM and async code</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="dbms" data-name="Database Management Systems" aria-pressed="false"><span class="cat-index">08</span><span class="cat-mark">DB</span><span class="cat-title">Database Management Systems</span><span class="cat-desc">SQL, design and transactions</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="dsa" data-name="Data Structures &amp; Algorithms" aria-pressed="false"><span class="cat-index">09</span><span class="cat-mark">O(n)</span><span class="cat-title">Data Structures &amp; Algorithms</span><span class="cat-desc">Structures, sorting and complexity</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="ai" data-name="Artificial Intelligence" aria-pressed="false"><span class="cat-index">10</span><span class="cat-mark">AI</span><span class="cat-title">Artificial Intelligence</span><span class="cat-desc">Machine learning and neural networks</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="cyber" data-name="Cybersecurity" aria-pressed="false"><span class="cat-index">11</span><span class="cat-mark">/#</span><span class="cat-title">Cybersecurity</span><span class="cat-desc">Threats, defences and safe practice</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="reasoning" data-name="Logical Reasoning" aria-pressed="false"><span class="cat-index">12</span><span class="cat-mark">&rarr;</span><span class="cat-title">Logical Reasoning</span><span class="cat-desc">Sequences, codes and deductions</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="math" data-name="Mathematics" aria-pressed="false"><span class="cat-index">13</span><span class="cat-mark">&Sigma;</span><span class="cat-title">Mathematics</span><span class="cat-desc">Arithmetic, algebra and calculus</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+          <button class="category" type="button" data-category="science" data-name="Science and Technology" aria-pressed="false"><span class="cat-index">14</span><span class="cat-mark">&#9881;</span><span class="cat-title">Science and Technology</span><span class="cat-desc">Physics, chemistry and everyday tech</span><span class="cat-meta">3 levels &middot; 10 questions</span></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div><div class="section-label">Step 02</div><h2>Choose your level</h2></div>
+          <span class="block-note" id="levelNote">Easy &middot; 30s per question</span>
+        </div>
+        <div class="difficulties">
+          <button class="difficulty selected" type="button" data-difficulty="easy" aria-pressed="true">
+            <span class="diff-top"><span class="diff-name">Easy</span><span class="diff-tag">Starter</span></span>
+            <span class="diff-desc">Build confidence with core concepts.</span>
+            <span class="diff-metrics"><span>10 questions</span><span>30s each</span><span>5 min total</span></span>
+          </button>
+          <button class="difficulty" type="button" data-difficulty="medium" aria-pressed="false">
+            <span class="diff-top"><span class="diff-name">Medium</span><span class="diff-tag">Focused</span></span>
+            <span class="diff-desc">A step up in depth and reasoning.</span>
+            <span class="diff-metrics"><span>10 questions</span><span>45s each</span><span>7.5 min total</span></span>
+          </button>
+          <button class="difficulty" type="button" data-difficulty="hard" aria-pressed="false">
+            <span class="diff-top"><span class="diff-name">Hard</span><span class="diff-tag">Challenge</span></span>
+            <span class="diff-desc">Tricky questions for a real test.</span>
+            <span class="diff-metrics"><span>10 questions</span><span>60s each</span><span>10 min total</span></span>
+          </button>
+        </div>
       </div>
 
       <div class="home-actions">
-        <span class="hint">Category is ready when you are.</span>
+        <div class="start-copy"><span class="section-label">Step 03</span><strong id="startSummary">Java Programming &middot; Easy &middot; 10 questions</strong></div>
         <button id="startBtn" class="btn primary" type="button">Start Quiz <span class="arrow">&rarr;</span></button>
       </div>
     </section>
@@ -56,17 +91,24 @@
           <div class="section-label" id="qCategory">Java Programming</div>
           <div class="q-label" id="qLabel">Question 01 / 10</div>
         </div>
-        <div class="timer" id="timer">05:00</div>
+        <div class="timer-row">
+          <div class="timer-box"><span class="timer-label">Total</span><span class="timer-value" id="totalTimer">05:00</span></div>
+          <div class="timer-box focus"><span class="timer-label">Question</span><span class="timer-value" id="questionTimer">00:30</span></div>
+        </div>
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-meta"><span>Progress</span><span id="progressLabel">1 / 10</span></div>
+      <div class="quiz-meta">
+        <div class="progress-meta"><span>Progress</span><span id="progressLabel">1 / 10</span><span id="unansweredLabel">0 unanswered</span></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="nav-grid" id="questionNav"></div>
       </div>
 
-      <div class="question-card">
+      <div class="question-card" id="questionCard">
+        <div class="q-head"><span class="q-number" id="qNumber">Question 01</span><span class="q-chip" id="qChip">Easy</span></div>
         <h2 id="qText" class="q-text"></h2>
         <div class="options" id="options"></div>
+        <p class="question-note" id="questionNote" hidden>Time expired for this question. It will be counted as unanswered.</p>
+        <div class="q-time-track"><div class="q-time-fill" id="qTimeFill"></div></div>
       </div>
 
       <div class="quiz-actions">
@@ -82,12 +124,19 @@
     <section id="result" class="view" hidden>
       <div class="result-card">
         <div class="section-label">Quiz complete</div>
-        <div class="score-big"><span id="scorePct">0%</span><small id="scorePoints">0 points</small></div>
+        <h2 class="result-title">Here is how you did.</h2>
+        <div class="score-row">
+          <div class="score-big"><span id="scorePct">0%</span><small id="scoreMarks">0 / 10 marks</small></div>
+          <div class="result-bar"><div id="barCorrect" class="bar correct"></div><div id="barIncorrect" class="bar incorrect"></div><div id="barUnanswered" class="bar unanswered"></div></div>
+          <div class="result-legend"><span><i class="dot correct"></i>Correct</span><span><i class="dot incorrect"></i>Incorrect</span><span><i class="dot unanswered"></i>Unanswered</span></div>
+        </div>
         <div class="stats">
-          <div class="stat"><strong id="statTotal">10</strong><span>Total</span></div>
+          <div class="stat"><strong id="statTotal">10</strong><span>Total questions</span></div>
           <div class="stat"><strong id="statCorrect">0</strong><span>Correct</span></div>
           <div class="stat"><strong id="statIncorrect">0</strong><span>Incorrect</span></div>
           <div class="stat"><strong id="statUnanswered">0</strong><span>Unanswered</span></div>
+          <div class="stat"><strong id="statMarks">0</strong><span>Marks scored</span></div>
+          <div class="stat"><strong id="statTime">00:00</strong><span>Time taken</span></div>
         </div>
         <p class="performance" id="performance"></p>
         <div class="result-actions">
@@ -95,10 +144,27 @@
           <button id="homeBtn" class="btn ghost" type="button">Return Home</button>
         </div>
       </div>
+
+      <div class="review-block">
+        <div class="block-head"><div><div class="section-label">Feedback</div><h2>Review Your Answers</h2></div><span class="block-note" id="reviewNote"></span></div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">QuizMaster &middot; Java HttpServer project</footer>
+</div>
+
+<div id="confirmModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-icon">?</div>
+    <h3 id="confirmTitle">Submit your quiz?</h3>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button id="cancelSubmit" class="btn secondary" type="button">Keep answering</button>
+      <button id="confirmSubmit" class="btn primary" type="button">Submit quiz</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast" class="toast" hidden></div>
